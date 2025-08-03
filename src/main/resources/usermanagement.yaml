@@ -1,0 +1,346 @@
+openapi: 3.0.3
+info:
+  title: User Management API
+  description: API for managing users
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080/api
+    description: Local server
+
+paths:
+  /users:
+    post:
+      summary: Create a new user
+      operationId: createUser
+      parameters:
+        - in: header
+          name: Content-Type
+          required: true
+          schema:
+            type: string
+            example: application/json
+          description: The MIME type of the body of the request
+        - in: header
+          name: Accept
+          required: true
+          schema:
+            type: string
+            example: application/json
+          description: The MIME type of the response
+        - in: header
+          name: Accept-Encoding
+          required: false
+          schema:
+            type: string
+            example: gzip, deflate, br
+          description: The encoding algorithms for response body
+        - in: header
+          name: Content-Encoding
+          required: false
+          schema:
+            type: string
+            example: gzip
+          description: The encoding used for the request body
+        - in: header
+          name: Content-Language
+          required: false
+          schema:
+            type: string
+            example: en-US
+          description: The language of the request body
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRequestDTO'
+      responses:
+        '201':
+          description: User created successfully
+          headers:
+            Content-Encoding:
+              description: The encoding used for the response body
+              schema:
+                type: string
+                example: gzip
+            Content-Language:
+              description: The language of the response body
+              schema:
+                type: string
+                example: en-US
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponseDTO'
+        '400':
+          description: Invalid input
+
+  /users/{userId}:
+    get:
+      summary: Get a user by ID
+      operationId: getUser
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: Accept
+          required: true
+          schema:
+            type: string
+            example: application/json
+          description: The MIME type of the response
+        - in: header
+          name: Accept-Encoding
+          required: false
+          schema:
+            type: string
+            example: gzip, deflate, br
+          description: The encoding algorithms the client supports
+        - in: header
+          name: If-None-Match
+          required: false
+          schema:
+            type: string
+            example: W/"1234567890"
+          description: ETag value to conditionally retrieve the resource
+        - in: header
+          name: Accept-Language
+          required: false
+          schema:
+            type: string
+            example: en-US
+          description: The preferred language for the response
+      responses:
+        '200':
+          description: User retrieved successfully
+          headers:
+            Content-Encoding:
+              description: The encoding used for the response body
+              schema:
+                type: string
+                example: gzip
+            Content-Language:
+              description: The language of the response body
+              schema:
+                type: string
+                example: en-US
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponseDTO'
+        '404':
+          description: User not found
+
+    patch:
+      summary: Update a user by ID
+      operationId: updateUser
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: Content-Type
+          required: true
+          schema:
+            type: string
+            example: application/json
+          description: The MIME type of the body of the request
+        - in: header
+          name: Accept
+          required: true
+          schema:
+            type: string
+            example: application/json
+          description: The MIME type of the response
+        - in: header
+          name: Accept-Encoding
+          required: false
+          schema:
+            type: string
+            example: gzip, deflate, br
+          description: The encoding algorithms for response body
+        - in: header
+          name: Content-Encoding
+          required: false
+          schema:
+            type: string
+            example: gzip
+          description: The encoding used for the request body
+        - in: header
+          name: Content-Language
+          required: false
+          schema:
+            type: string
+            example: en-US
+          description: The language of the request body
+        - in: header
+          name: If-Match
+          required: true
+          schema:
+            type: string
+            example: /"1234567890"
+          description: The If-Match header to check if resource is valid to be updated
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserDetailsRequestDTO'
+      responses:
+        '200':
+          description: User updated successfully
+          headers:
+            Content-Encoding:
+              description: The encoding used for the response body
+              schema:
+                type: string
+                example: gzip
+            Content-Language:
+              description: The language of the response body
+              schema:
+                type: string
+                example: en-US
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponseDTO'
+        '400':
+          description: Invalid input
+        '404':
+          description: User not found
+
+    delete:
+      summary: Delete a user by ID
+      operationId: deleteUser
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: If-Match
+          required: true
+          schema:
+            type: string
+            example: /"1234567890"
+          description: The If-Match header to check if resource is valid to be updated
+      responses:
+        '204':
+          description: User deleted successfully
+        '404':
+          description: User not found
+  /login:
+    post:
+      summary: Login user
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginUserRequestDTO'
+      responses:
+        '200':
+          description: Logged in successfully
+          headers:
+            Content-Encoding:
+              description: The encoding used for the response body
+              schema:
+                type: string
+                example: gzip
+            Content-Language:
+              description: The language of the response body
+              schema:
+                type: string
+                example: en-US
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginUserResponseDTO'
+        '401':
+          description: UnAuthorized
+
+
+components:
+  schemas:
+    UserRequestDTO:
+      type: object
+      properties:
+        name:
+          type: string
+        age:
+          type: integer
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        city:
+          type: string
+        country:
+          type: string
+        password:
+          type: string
+      required:
+        - name
+        - email
+        - phone
+        - password
+    UserResponseDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        age:
+          type: integer
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        city:
+          type: string
+        country:
+          type: string
+    UpdateUserDetailsRequestDTO:
+      type: object
+      properties:
+        name:
+          type: string
+        age:
+          type: integer
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        city:
+          type: string
+        country:
+          type: string
+        password:
+          type: string
+    LoginUserRequestDTO:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+      required:
+        - email
+        - password
+    LoginUserResponseDTO:
+      type: object
+      properties:
+        access_token:
+          type: string

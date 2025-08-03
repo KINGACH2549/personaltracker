@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: personaltracker
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration
+  datasource:
+    url: jdbc:postgresql://aws-0-ap-south-1.pooler.supabase.com:5432/postgres
+    username: postgres.lwaynvwxhgzcgplccpix
+    password: Quantumn_Robot
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform : org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+
+server:
+  port: 8081
+  compression:
+    enabled: true
+    mime-types: application/json, application/xml, text/html, text/xml, text/plain
+    min-response-size: 102

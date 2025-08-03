@@ -1,0 +1,23 @@
+openapi: 3.0.3
+info:
+  title: User Notification Event Schema
+  version: 1.0.0
+paths: {}  # Add empty paths to resolve the error
+components:
+  schemas:
+    UserNotificationEvent:
+      type: object
+      properties:
+        userId:
+          type: string
+        eventType:
+          type: string
+        eventMetadata:
+          type: object
+          properties:
+            publisher:
+              type: string  # Corrected property definition
+      required:
+        - userId
+        - eventType
+        - eventMetadata
